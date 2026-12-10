@@ -46,6 +46,8 @@ $$
 C(R)=\sum_{i=1}^{n}d(r_i,r_{i+1})
 $$
 
+Nessa expressão, considera-se que $$\(r_{n+1}=r_1\)$$, representando o retorno da última cidade à cidade inicial e completando o ciclo da rota.
+
 ### 3.3 Função objetivo
 
 O objetivo do algoritmo é minimizar o custo total da rota:
@@ -117,9 +119,7 @@ A solução inicial é gerada aleatoriamente por meio do embaralhamento da lista
 
 ### 4.3 Busca local
 
-A busca local utiliza o método 2-opt, realizando alterações na rota para tentar reduzir seu custo.
-
-O processo continua enquanto houver movimentos capazes de melhorar a solução.
+A busca local utiliza a estratégia de primeiro movimento de melhoria (*First Improvement*). O algoritmo percorre as possíveis trocas de arestas e, ao encontrar uma alteração que reduz o custo da rota, aplica o movimento imediatamente e reinicia a busca. O processo termina quando nenhuma troca disponível consegue melhorar a solução.
 
 ### 4.4 Perturbação
 
@@ -138,6 +138,8 @@ Foram avaliadas três configurações:
 - 200 iterações.
 
 A busca local 2-opt também possui seu próprio critério de parada: ela termina quando não encontra mais movimentos que reduzam o custo da rota.
+
+A escolha dessas três configurações teve como finalidade avaliar a influência do número de iterações sobre a qualidade das soluções e o custo computacional. Dessa forma, foi possível comparar o ganho obtido com o aumento do esforço de busca e o consequente crescimento do tempo de execução.
 
 ## 5. Implementação
 
