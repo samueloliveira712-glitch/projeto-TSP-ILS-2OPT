@@ -64,7 +64,7 @@ $$
 \Delta=d(a,c)+d(b,d)-d(a,b)-d(c,d)
 $$
 
-Quando \(\Delta\) é negativo, o movimento representa uma redução no custo da rota.
+Quando $$\(\Delta\)$$ é negativo, o movimento representa uma redução no custo da rota.
 
 ### 3.5 Métricas estatísticas
 
