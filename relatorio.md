@@ -185,16 +185,17 @@ Onde:
 **Gap em relação à solução ótima:**
 
 $$
-Gap(\%)=\frac{Best-Ótimo}{Ótimo}\times\100
+Gap = \frac{Best - O}{O}\times 100
 $$
 
 Onde:
-- $Gap(\%)$ representa a diferença percentual entre a melhor solução encontrada e a solução ótima conhecida.
+- $Gap$ representa a diferença percentual entre a melhor solução encontrada e a solução ótima conhecida.
 - $Best$ representa o menor custo encontrado pelo algoritmo.
-- $Ótimo$ representa o custo da solução ótima conhecida para a instância.
+- $O$ representa o custo da solução ótima conhecida para a instância.
 - $100$ é o fator utilizado para expressar o resultado em porcentagem.
 
 Quanto menor o gap, mais próxima a solução encontrada está da solução ótima conhecida.
+
 ## 4. Descrição da metaheurística
 
 O algoritmo implementado utiliza a metaheurística *Iterated Local Search* (ILS), combinada com a busca local 2-opt.
