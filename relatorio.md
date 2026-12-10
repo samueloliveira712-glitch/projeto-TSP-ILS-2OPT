@@ -36,6 +36,22 @@ $$
 d(i,j)=\sqrt{(x_i-x_j)^2+(y_i-y_j)^2}
 $$
 
+Em que:
+
+- $$d(i,j)$$: distância euclidiana entre as cidades (i) e (j).
+
+- $$i$$: identificação da primeira cidade.
+
+- $$j$$: identificação da segunda cidade.
+
+- $$x_i$$: coordenada horizontal da cidade (i).
+
+- $$x_j$$: coordenada horizontal da cidade (j).
+
+- $$y_i$$: coordenada vertical da cidade (i).
+
+- $$y_j$$: coordenada vertical da cidade (j).
+
 Como as instâncias utilizam a métrica EUC_2D, a distância é arredondada para o inteiro mais próximo.
 
 ### 3.2 Custo total da rota
