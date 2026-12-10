@@ -86,6 +86,14 @@ $$
 \min C(R)
 $$
 
+Em que:
+
+- $$\min$$: representa a operação de minimização, ou seja, busca pelo menor valor possível.
+
+- $$C(R)$$: custo total da rota.
+
+- $$R$$: representa uma rota que visita todas as cidades e retorna à cidade inicial.
+
 ### 3.4 Movimento 2-opt
 
 O método 2-opt procura melhorar uma rota substituindo duas arestas por outras duas, invertendo a sequência de cidades entre elas.
@@ -96,34 +104,97 @@ $$
 \Delta=d(a,c)+d(b,d)-d(a,b)-d(c,d)
 $$
 
-Quando $$\(\Delta\)$$ é negativo, o movimento representa uma redução no custo da rota.
+Em que:
 
-### 3.5 Métricas estatísticas
+- $$\Delta$$: variação do custo da rota após a troca das arestas.
 
-Para avaliar os resultados, foram utilizadas as seguintes métricas:
+- $$a$$: primeira cidade da primeira aresta removida.
 
-**Melhor resultado (Best):** menor custo encontrado entre as execuções.
+- $$b$$: segunda cidade da primeira aresta removida.
 
-**Média:**
+- $$c$$: primeira cidade da segunda aresta removida.
+
+- $$d$$: segunda cidade da segunda aresta removida.
+
+- $$d(a,c)$$: distância da nova aresta entre as cidades (a) e (c).
+
+- $$d(b,d)$$: distância da nova aresta entre as cidades (b) e (d).
+
+- $$d(a,b)$$: distância da primeira aresta removida.
+
+- $$d(c,d)$$: distância da segunda aresta removida.
+
+Quando $$\Delta<0$$, o movimento representa uma redução no custo da rota, sendo considerado uma melhoria.
+
+### 3.5 Métricas de avaliação
+
+Para avaliar o desempenho do algoritmo, foram utilizadas cinco métricas: melhor solução, média dos custos, desvio padrão, tempo médio de execução e gap em relação à solução ótima conhecida.
+
+**Melhor solução (Best):**
 
 $$
-\bar{x}=\frac{\sum_{i=1}^{n}x_i}{n}
+Best = \min(x_1,x_2,\ldots,x_n)
 $$
 
-**Desvio padrão amostral:**
+Onde:
+- $Best$ representa o menor custo encontrado entre as execuções.
+- $x_i$ representa o custo obtido na execução de número $i$.
+- $n$ representa a quantidade total de execuções.
+- $\min$ indica que será escolhido o menor valor entre os custos.
+
+**Média dos custos (Mean):**
 
 $$
-s=\sqrt{\frac{\sum_{i=1}^{n}(x_i-\bar{x})^2}{n-1}}
+\bar{x} = \frac{\sum_{i=1}^{n}x_i}{n}
 $$
 
-**Gap percentual:**
+Onde:
+- $\bar{x}$ representa a média dos custos obtidos.
+- $\sum$ indica a soma dos valores.
+- $x_i$ representa o custo da execução de número $i$.
+- $i$ é o índice que identifica cada execução, começando em 1.
+- $n$ representa a quantidade total de execuções.
+
+**Desvio padrão (Standard Deviation):**
 
 $$
-Gap=\frac{Melhor-Ótimo}{Ótimo}\times100
+s = \sqrt{\frac{\sum_{i=1}^{n}(x_i-\bar{x})^2}{n-1}}
 $$
 
-O gap indica a diferença percentual entre o melhor resultado encontrado e o valor ótimo conhecido.
+Onde:
+- $s$ representa o desvio padrão amostral.
+- $x_i$ representa o custo da execução de número $i$.
+- $\bar{x}$ representa a média dos custos.
+- $n$ representa a quantidade total de execuções.
+- $i$ identifica cada execução, de 1 até $n$.
+- $\sqrt{\ }$ representa a raiz quadrada.
+- $n-1$ representa o número de graus de liberdade utilizado no cálculo do desvio padrão amostral.
 
+**Tempo médio de execução:**
+
+$$
+T_{médio} = \frac{\sum_{i=1}^{n}t_i}{n}
+$$
+
+Onde:
+- $T_{médio}$ representa o tempo médio de execução, em segundos.
+- $t_i$ representa o tempo gasto na execução de número $i$.
+- $n$ representa a quantidade total de execuções.
+- $i$ identifica cada execução, de 1 até $n$.
+
+**Gap em relação à solução ótima:**
+
+$$
+Gap(\%) = \frac{Best-Ótimo}{Ótimo}\times 100
+$$
+
+Onde:
+- $Gap(\%)$ representa a diferença percentual entre a melhor solução encontrada e a solução ótima conhecida.
+- $Best$ representa o menor custo encontrado pelo algoritmo.
+- $Ótimo$ representa o custo da solução ótima conhecida para a instância.
+- $100$ é o fator utilizado para expressar o resultado em porcentagem.
+
+Quanto menor o gap, mais próxima a solução encontrada está da solução ótima conhecida.
 ## 4. Descrição da metaheurística
 
 O algoritmo implementado utiliza a metaheurística *Iterated Local Search* (ILS), combinada com a busca local 2-opt.
