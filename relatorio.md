@@ -185,7 +185,7 @@ Onde:
 **Gap em relação à solução ótima:**
 
 $$
-Gap(\%) = \frac{Best-Ótimo}{Ótimo}\times 100
+Gap(%) = \frac{Best-Ótimo}{Ótimo}\times 100
 $$
 
 Onde:
