@@ -32,9 +32,9 @@ Foram utilizadas quatro instâncias:
 
 A distância entre duas cidades é calculada pela distância euclidiana:
 
-\[
+$$
 d(i,j)=\sqrt{(x_i-x_j)^2+(y_i-y_j)^2}
-\]
+$$
 
 Como as instâncias utilizam a métrica EUC_2D, a distância é arredondada para o inteiro mais próximo.
 
@@ -42,17 +42,17 @@ Como as instâncias utilizam a métrica EUC_2D, a distância é arredondada para
 
 O custo de uma rota corresponde à soma das distâncias entre cidades consecutivas, incluindo o retorno da última cidade à primeira:
 
-\[
+$$
 C(R)=\sum_{i=1}^{n}d(r_i,r_{i+1})
-\]
+$$
 
 ### 3.3 Função objetivo
 
 O objetivo do algoritmo é minimizar o custo total da rota:
 
-\[
+$$
 \min C(R)
-\]
+$$
 
 ### 3.4 Movimento 2-opt
 
@@ -60,9 +60,9 @@ O método 2-opt procura melhorar uma rota substituindo duas arestas por outras d
 
 A variação do custo é calculada por:
 
-\[
+$$
 \Delta=d(a,c)+d(b,d)-d(a,b)-d(c,d)
-\]
+$$
 
 Quando \(\Delta\) é negativo, o movimento representa uma redução no custo da rota.
 
@@ -74,21 +74,21 @@ Para avaliar os resultados, foram utilizadas as seguintes métricas:
 
 **Média:**
 
-\[
+$$
 \bar{x}=\frac{\sum_{i=1}^{n}x_i}{n}
-\]
+$$
 
 **Desvio padrão amostral:**
 
-\[
+$$
 s=\sqrt{\frac{\sum_{i=1}^{n}(x_i-\bar{x})^2}{n-1}}
-\]
+$$
 
 **Gap percentual:**
 
-\[
+$$
 Gap=\frac{Melhor-Ótimo}{Ótimo}\times100
-\]
+$$
 
 O gap indica a diferença percentual entre o melhor resultado encontrado e o valor ótimo conhecido.
 
