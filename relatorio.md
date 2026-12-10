@@ -46,6 +46,20 @@ $$
 C(R)=\sum_{i=1}^{n}d(r_i,r_{i+1})
 $$
 
+- $$(C(R))$$: custo total da rota.
+
+- $$(R)$$: rota percorrida.
+
+- $$(n)$$: número total de cidades.
+
+- $$(i)$$: índice que identifica a posição da cidade na sequência da rota.
+
+- $$(r_i)$$: cidade que ocupa a posição atual (i).
+
+- $$(r_{i+1})$$: cidade seguinte na sequência.
+
+- $$(d(r_i,r_{i+1}))$$: distância entre a cidade atual e a próxima.
+
 Nessa expressão, considera-se que $$\(r_{n+1}=r_1\)$$, representando o retorno da última cidade à cidade inicial e completando o ciclo da rota.
 
 ### 3.3 Função objetivo
